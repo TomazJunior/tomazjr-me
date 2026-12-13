@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, Folder, FileCode, Briefcase, Mail } from "lucide-react";
-import { TypingAnimation } from "@/components/features";
+import { ArrowRight, Folder, FileCode, Briefcase, Mail, Rocket } from "lucide-react";
+import { ProjectCard, TypingAnimation } from "@/components/features";
 import { siteConfig, projects } from "@/lib/constants";
 import { useTheme } from "@/contexts/ThemeContext";
 import { PageContent } from "@/components/layout";
@@ -12,8 +12,8 @@ export default function Home() {
 
   const roles = [
     "Senior Software Engineer at HubSpot",
-    "Building web applications",
-    "AWS enthusiast",
+    "Shipping my own products",
+    "Building with AI",
   ];
 
   // Regular mode content
@@ -29,9 +29,11 @@ export default function Home() {
             {siteConfig.title} at {siteConfig.company}
           </p>
           <p className="text-[var(--text-secondary)] max-w-2xl">
-            Building digital experiences with modern web technologies. 20+ years
-            of experience creating scalable solutions with React, TypeScript,
-            Node.js, and AWS.
+            I build products end to end. By day I am a senior engineer at
+            HubSpot. On my own time I design, build and run web products like
+            Moment Recap, LinkProfile and Anota Jurídico. 20+ years across
+            React, TypeScript, Node.js and AWS, now with AI in the product and
+            in the workflow.
           </p>
         </div>
 
@@ -44,6 +46,13 @@ export default function Home() {
             <Briefcase size={18} />
             <span>View Experience</span>
             <ArrowRight size={16} />
+          </Link>
+          <Link
+            href="/projects"
+            className="flex items-center gap-2 px-5 py-3 bg-[var(--bg-secondary)] border border-[var(--border-color)] rounded-lg hover:border-[var(--accent-primary)] transition-colors no-underline"
+          >
+            <Rocket size={18} className="text-[var(--text-primary)]" />
+            <span className="text-[var(--text-primary)]">View Projects</span>
           </Link>
           <Link
             href="/contact"
@@ -59,25 +68,14 @@ export default function Home() {
           <h2 className="text-xl font-semibold text-[var(--text-primary)] mb-4">
             Personal Projects
           </h2>
-          <div className="space-y-4">
-            {projects.slice(0, 3).map((project) => (
-              <a
+          <div className="grid gap-4 sm:grid-cols-3">
+            {projects.slice(0, 3).map((project, index) => (
+              <ProjectCard
                 key={project.id}
-                href={project.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block p-4 bg-[var(--bg-secondary)] border border-[var(--border-color)] rounded-lg hover:border-[var(--accent-primary)] transition-colors no-underline"
-              >
-                <h3 className="font-medium text-[var(--text-primary)]">
-                  {project.title}
-                </h3>
-                <p className="text-sm text-[var(--text-secondary)] mt-1">
-                  {project.description}
-                </p>
-                <p className="text-xs text-[var(--accent-primary)] mt-2">
-                  {project.url.replace("https://", "")}
-                </p>
-              </a>
+                project={project}
+                index={index}
+                compact
+              />
             ))}
           </div>
           <Link
@@ -175,7 +173,7 @@ export default function Home() {
 
       {/* Description comment */}
       <div className="text-[var(--syntax-comment)] mt-8">
-        <p>{"// Building digital experiences with modern web technologies"}</p>
+        <p>{"// I build products end to end, at HubSpot and on my own"}</p>
       </div>
 
       {/* Quick links section */}
@@ -230,7 +228,7 @@ export default function Home() {
                   {index < 2 ? "," : ""}
                 </span>
                 <span className="text-[var(--syntax-comment)]">
-                  {` // ${project.url.replace("https://", "")}`}
+                  {` // ${project.tagline}`}
                 </span>
               </p>
             ))}

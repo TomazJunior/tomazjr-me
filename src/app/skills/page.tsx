@@ -39,6 +39,7 @@ export default function SkillsPage() {
         </div>
 
         {/* Certifications section */}
+        {certifications.length > 0 && (
         <div className="mt-10 pt-8 border-t border-[var(--border-color)]">
           <h2 className="text-xl font-semibold text-[var(--text-primary)] mb-4">
             Certifications
@@ -68,13 +69,14 @@ export default function SkillsPage() {
             ))}
           </div>
         </div>
+        )}
       </PageContent>
     );
   }
 
   // Geek mode content
   return (
-    <PageContent lineCount={40}>
+    <PageContent lineCount={52}>
       {/* Comment header */}
       <CommentHeader
         title="Technical Skills"
@@ -107,7 +109,7 @@ export default function SkillsPage() {
           <div key={category.name}>
             <p>
               <span className="text-[var(--syntax-variable)]">
-                {category.name.toLowerCase().replace(/ & /g, "_")}
+                {category.name.toLowerCase().replace(/[^a-z0-9]+/g, "_")}
               </span>
               <span className="text-[var(--text-primary)]">: [</span>
             </p>
@@ -138,6 +140,7 @@ export default function SkillsPage() {
       </p>
 
       {/* Certifications section */}
+      {certifications.length > 0 && (
       <div className="mt-8 pt-6 border-t border-[var(--border-color)]">
         <div className="text-[var(--syntax-comment)] mb-4">
           <p>{"/**"}</p>
@@ -205,6 +208,7 @@ export default function SkillsPage() {
           <span className="text-[var(--text-primary)]">{"];"}</span>
         </p>
       </div>
+      )}
 
       {/* Comment */}
       <p className="text-[var(--syntax-comment)] mt-6">

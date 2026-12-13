@@ -3,8 +3,8 @@
 import {
   createContext,
   useContext,
-  useState,
   useEffect,
+  useSyncExternalStore,
   ReactNode,
 } from "react";
 
@@ -20,52 +20,68 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 const STORAGE_KEY = "portfolio-theme";
-const DEFAULT_THEME: ThemeMode = "geek";
+
+// The server always renders this theme, so crawlers get real headings and
+// text in the HTML. A visitor's saved theme is applied right after hydration.
+// Keep it in sync with data-theme on <html> and themeInitScript in layout.tsx.
+const DEFAULT_THEME: ThemeMode = "regular";
+
+const isThemeMode = (value: string | null): value is ThemeMode =>
+  value === "geek" || value === "regular";
+
+// Query string first (shareable links), then the saved choice.
+function readInitialTheme(): ThemeMode {
+  const modeParam = new URLSearchParams(window.location.search).get("mode");
+  if (isThemeMode(modeParam)) return modeParam;
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (isThemeMode(stored)) return stored;
+  } catch {
+    // Storage can be blocked; fall through to the default.
+  }
+  return DEFAULT_THEME;
+}
+
+let currentTheme: ThemeMode | null = null;
+const listeners = new Set<() => void>();
+
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+}
+
+function getSnapshot(): ThemeMode {
+  if (currentTheme === null) currentTheme = readInitialTheme();
+  return currentTheme;
+}
+
+const getServerSnapshot = (): ThemeMode => DEFAULT_THEME;
+
+function setTheme(theme: ThemeMode) {
+  currentTheme = theme;
+  listeners.forEach((listener) => listener());
+}
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<ThemeMode>(DEFAULT_THEME);
-  const [mounted, setMounted] = useState(false);
-
-  // Initialize from query string or localStorage
-  useEffect(() => {
-    // Check query string first (for shareable links)
-    const params = new URLSearchParams(window.location.search);
-    const modeParam = params.get("mode");
-    if (modeParam === "geek" || modeParam === "regular") {
-      setThemeState(modeParam);
-      setMounted(true);
-      return;
-    }
-
-    // Fall back to localStorage
-    const stored = localStorage.getItem(STORAGE_KEY) as ThemeMode | null;
-    if (stored === "geek" || stored === "regular") {
-      setThemeState(stored);
-    }
-    setMounted(true);
-  }, []);
+  const theme = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
   // Persist to localStorage, update document attribute, and update URL
   useEffect(() => {
-    if (mounted) {
+    try {
       localStorage.setItem(STORAGE_KEY, theme);
-      document.documentElement.setAttribute("data-theme", theme);
-
-      // Update URL query string
-      const url = new URL(window.location.href);
-      url.searchParams.set("mode", theme);
-      window.history.replaceState({}, "", url.toString());
+    } catch {
+      // Storage can be blocked; the theme still works for this visit.
     }
-  }, [theme, mounted]);
+    document.documentElement.setAttribute("data-theme", theme);
 
-  const setTheme = (newTheme: ThemeMode) => setThemeState(newTheme);
-  const toggleTheme = () =>
-    setThemeState((prev) => (prev === "geek" ? "regular" : "geek"));
+    const url = new URL(window.location.href);
+    url.searchParams.set("mode", theme);
+    window.history.replaceState(window.history.state, "", url.toString());
+  }, [theme]);
 
-  // Prevent hydration mismatch by not rendering until mounted
-  if (!mounted) {
-    return null;
-  }
+  const toggleTheme = () => setTheme(theme === "geek" ? "regular" : "geek");
 
   return (
     <ThemeContext.Provider

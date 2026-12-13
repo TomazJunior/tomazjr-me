@@ -7,11 +7,15 @@ import "./globals.css";
 
 const siteTitle = "Tomaz Junior | Senior Software Engineer";
 const siteDescription =
-  "Senior Software Engineer at HubSpot with 14+ years of experience building web applications and scalable solutions.";
+  "Senior Software Engineer at HubSpot with 20+ years of experience. I build and run my own web products, including Moment Recap, LinkProfile and Anota Jurídico, with AI in the product and in the workflow.";
+
+// Runs before first paint so a returning geek-mode visitor does not see the
+// light colours flash. Mirrors readInitialTheme in ThemeContext.tsx.
+const themeInitScript = `(function(){try{var m=new URLSearchParams(location.search).get("mode");if(m!=="geek"&&m!=="regular"){m=localStorage.getItem("portfolio-theme")}if(m==="geek"||m==="regular"){document.documentElement.setAttribute("data-theme",m)}}catch(e){}})()`;
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://tomazjr.me"),
-  title: siteTitle,
+  title: { default: siteTitle, template: "%s | Tomaz Junior" },
   description: siteDescription,
   keywords: [
     "Tomaz Junior",
@@ -19,9 +23,17 @@ export const metadata: Metadata = {
     "HubSpot",
     "Full Stack Developer",
     "Web Developer",
+    "AI Engineer",
+    "LLM Integration",
+    "AI Agents",
+    "Claude Code",
+    "Moment Recap",
+    "LinkProfile",
+    "Anota Jurídico",
     "Dublin",
   ],
   authors: [{ name: "Tomaz Junior" }],
+  alternates: { canonical: "/" },
   openGraph: {
     title: siteTitle,
     description: siteDescription,
@@ -71,12 +83,18 @@ export default function RootLayout({
       "Java",
       "AWS",
       "Software Engineering",
+      "Large Language Models",
+      "AI Agents",
+      "Retrieval-Augmented Generation",
+      "Model Context Protocol",
+      "AI-Assisted Software Development",
     ],
   };
 
   return (
-    <html lang="en">
+    <html lang="en" data-theme="regular" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

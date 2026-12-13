@@ -13,35 +13,61 @@ export const siteConfig = {
 export interface Project {
   id: string;
   title: string;
+  tagline: string;
+  role: string;
   description: string;
   url: string;
+  tags: string[];
   image?: string;
+  featured?: boolean;
 }
 
+// Newest first. Screenshots live in public/images/projects (1200x750).
 export const projects: Project[] = [
+  {
+    id: "momentrecap",
+    title: "Moment Recap",
+    tagline: "Guest clips in, a recap video out, the same night",
+    role: "Own product. Solo build: product, design, code and infra",
+    description:
+      "Guests scan one QR code and upload video from the browser, with no app and no account. When the event ends, the clips are cut automatically into a vertical recap ready for Reels, TikTok or the group chat, with an editor for the final touches.",
+    url: "https://www.momentrecap.com",
+    tags: ["React", "TypeScript", "Node.js", "MongoDB", "Redis", "FFmpeg", "LLMs", "AWS", "Stripe"],
+    image: "/images/projects/momentrecap.webp",
+    featured: true,
+  },
   {
     id: "linkprofile",
     title: "LinkProfile.co",
+    tagline: "Digital business cards and bio links",
+    role: "Own product. Solo build: product, design, code and infra",
     description:
-      "A link-in-bio service for creators and professionals to share multiple links with a single URL. Build your personal landing page in minutes.",
+      "One page for your contact details, work and important links, shared in person by QR code or online by link. Built for creators and professionals, with analytics and paid plans.",
     url: "https://linkprofile.co",
-    image: "/images/projects/linkprofile.png",
+    tags: ["React", "TypeScript", "Material UI", "Node.js", "MongoDB", "Redis", "Stripe"],
+    image: "/images/projects/linkprofile.webp",
   },
   {
-    id: "preciosa-detalhes",
-    title: "Preciosa Detalhes",
+    id: "anotajuridico",
+    title: "Anota Jurídico",
+    tagline: "A digital vade mecum for Brazilian legal practice",
+    role: "Own product. Solo build: product, design, code and infra",
     description:
-      "Avatar customization web app for wedding invitations. Create personalized flower girl invitation cards with customizable features like skin, hair, clothes, and accessories.",
-    url: "https://personalizacao.preciosadetalhes.com.br",
-    image: "/images/projects/preciosa-detalhes.png",
+      "Lawyers and law students read the legislation, highlight what matters and keep notes and documents next to each article. Search and an AI copilot bring it all back when the work resumes.",
+    url: "https://www.anotajuridico.com.br",
+    tags: ["React", "TypeScript", "Node.js", "PostgreSQL", "Redis", "LLMs", "Embeddings", "AWS"],
+    image: "/images/projects/anotajuridico.webp",
   },
   {
     id: "sweetduo",
     title: "SweetDuo.ie",
+    tagline: "Storefront for a custom cookie bakery in Ireland",
+    role: "Client site: design and development",
     description:
-      "Website for SweetDuo, showcasing their products and services with a modern, responsive design.",
+      "Website for Sweet Duo, with a product gallery, quote requests and an order flow, in a fast, responsive design.",
     url: "https://sweetduo.ie",
-    image: "/images/projects/sweetduo.png",
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
+    image: "/images/projects/sweetduo.webp",
   },
 ];
 
@@ -185,6 +211,30 @@ export interface SkillCategory {
 
 export const skillCategories: SkillCategory[] = [
   {
+    name: "AI Engineering",
+    skills: [
+      "LLM Integration (Claude, OpenAI, Gemini)",
+      "AI Agents & Tool Use",
+      "Model Context Protocol (MCP)",
+      "RAG",
+      "Prompt & Context Engineering",
+      "Structured Outputs",
+      "Multimodal (Vision, Image & Video)",
+      "Content Moderation (AWS Rekognition)",
+      "LLM Cost & Usage Tracking",
+    ],
+  },
+  {
+    name: "AI-Assisted Development",
+    skills: [
+      "Claude Code",
+      "Agentic Coding Workflows",
+      "Custom Subagents & Skills",
+      "AI Code Review",
+      "Spec-Driven Development",
+    ],
+  },
+  {
     name: "Frontend",
     skills: ["React", "Next.js", "TypeScript", "JavaScript", "HTML/CSS", "Tailwind CSS"],
   },
@@ -201,10 +251,6 @@ export const skillCategories: SkillCategory[] = [
     skills: ["AWS (Lambda, S3, DynamoDB, SQS, SNS, API Gateway, CloudWatch, IAM)", "Serverless", "Docker", "CI/CD"],
   },
   {
-    name: "AI & Machine Learning",
-    skills: ["LLMs", "Prompt Engineering", "Claude API", "OpenAI API", "RAG"],
-  },
-  {
     name: "Testing",
     skills: ["Cypress", "Jest", "Mocha", "Cucumber", "Jasmine"],
   },
@@ -218,15 +264,8 @@ export interface Certification {
   expirationDate?: string;
 }
 
-export const certifications: Certification[] = [
-  {
-    id: "aws-developer",
-    name: "AWS Certified Developer - Associate",
-    issuer: "Amazon Web Services",
-    issueDate: "Jun 2018",
-    expirationDate: "Jun 2020",
-  },
-];
+// Only list certifications that are still valid.
+export const certifications: Certification[] = [];
 
 export const navItems = [
   { name: "home.tsx", path: "/" },

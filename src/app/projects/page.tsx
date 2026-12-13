@@ -15,10 +15,10 @@ export default function ProjectsPage() {
       <PageContent>
         <CommentHeader
           title="Personal Projects"
-          subtitle="A collection of web applications I've built"
+          subtitle="Web products and sites I designed and built"
         />
 
-        <div className="grid gap-6">
+        <div className="grid gap-6 md:grid-cols-3">
           {projects.map((project, index) => (
             <ProjectCard key={project.id} project={project} index={index} />
           ))}
@@ -29,11 +29,11 @@ export default function ProjectsPage() {
 
   // Geek mode content
   return (
-    <PageContent lineCount={25}>
+    <PageContent lineCount={12 + projects.length * 18}>
       {/* Comment header */}
       <CommentHeader
         title="Personal Projects"
-        subtitle="A collection of web applications I've built"
+        subtitle="Web products and sites I designed and built"
       />
 
       {/* Import statement */}
